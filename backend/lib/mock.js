@@ -6,18 +6,18 @@ function buildMockReply(lastUserMessage) {
   const preview = lastUserMessage.slice(0, 80).replace(/[`*_#>]/g, "");
   return `## Mock reply 🤖
 
-Ye ek **demo jawab** hai (mock mode on hai, asli AI call nahi hui). Aapne poocha:
+This is a **demo reply** (mock mode is on, no real AI call was made). You asked:
 
 > ${preview}
 
-Kuch quick points:
+A few quick points:
 
-1. Streaming — text tukdon me aa raha hai
-2. Markdown — *italic*, **bold**, \`inline code\` aur tables
+1. Streaming — text arrives in small chunks
+2. Markdown — *italic*, **bold**, \`inline code\` and tables
 3. Code blocks — syntax highlighting + copy button
 
 \`\`\`javascript
-// Do numbers ka sum nikalne wala function
+// Returns the sum of two numbers
 function add(a, b) {
   return a + b;
 }
@@ -30,7 +30,7 @@ console.log(add(2, 3)); // 5
 | Streaming | ✅ |
 | Markdown | ✅ |
 
-Asli jawab ke liye \`GEMINI_API_KEY\` set karein aur \`AI_MOCK\` hata dein.`;
+For real answers, set \`GEMINI_API_KEY\` and turn off \`AI_MOCK\`.`;
 }
 
 // Async generator — Gemini stream jaisa hi shape deta hai ({ text })

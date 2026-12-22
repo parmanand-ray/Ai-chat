@@ -3,7 +3,7 @@
 // manmaana system prompt inject na kar sake.
 
 const BASE_RULES = `
-- Reply in the same language the user writes in (Hindi, English or Hinglish).
+- Reply in English by default. If the user writes in another language (for example Hindi or Hinglish), reply in that same language.
 - Use Markdown for structure when it helps: headings, lists, tables and fenced code blocks with a language tag.
 - Be accurate. If you are not sure about something, say so honestly.
 `;

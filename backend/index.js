@@ -72,7 +72,7 @@ function describeAiError(error) {
       status: 429,
       code: "QUOTA_EXCEEDED",
       retryAfter,
-      error: `AI ki free limit abhi khatam ho gayi hai. ${retryAfter} second baad dobara try karein.`,
+      error: `The AI usage limit has been reached. Please try again in ${retryAfter} seconds.`,
     };
   }
   if (
@@ -83,20 +83,20 @@ function describeAiError(error) {
     return {
       status: 502,
       code: "INVALID_API_KEY",
-      error: "Server ki AI API key galat ya expire ho gayi hai. Admin ko batayein.",
+      error: "The server's AI API key is invalid or expired. Please contact the site owner.",
     };
   }
   if (status === 503 || /overloaded|UNAVAILABLE/i.test(message)) {
     return {
       status: 503,
       code: "AI_BUSY",
-      error: "AI model abhi busy hai. Thodi der baad try karein.",
+      error: "The AI model is busy right now. Please try again in a moment.",
     };
   }
   return {
     status: 500,
     code: "AI_ERROR",
-    error: "AI se jawab lene me dikkat aayi. Please dobara try karein.",
+    error: "Something went wrong while getting a reply. Please try again.",
   };
 }
 
@@ -104,7 +104,7 @@ function describeAiError(error) {
 function validateMessages(body) {
   const { messages } = body || {};
   if (!Array.isArray(messages) || messages.length === 0) {
-    return { error: "messages array zaroori hai." };
+    return { error: "A messages array is required." };
   }
 
   // Sirf last N messages lo, aur har ek ka shape check karo
@@ -113,22 +113,22 @@ function validateMessages(body) {
   const clean = [];
   for (const m of recent) {
     if (!m || (m.role !== "user" && m.role !== "assistant")) {
-      return { error: "Har message ka role 'user' ya 'assistant' hona chahiye." };
+      return { error: "Each message role must be 'user' or 'assistant'." };
     }
     if (typeof m.content !== "string" || !m.content.trim()) continue; // khaali skip
     if (m.content.length > MAX_MESSAGE_CHARS) {
-      return { error: `Message bahut lamba hai (max ${MAX_MESSAGE_CHARS} characters).` };
+      return { error: `Message is too long (max ${MAX_MESSAGE_CHARS} characters).` };
     }
     total += m.content.length;
     clean.push({ role: m.role, content: m.content });
   }
 
   if (total > MAX_TOTAL_CHARS) {
-    return { error: "Conversation bahut lambi ho gayi hai. Naya chat shuru karein." };
+    return { error: "This conversation is too long. Please start a new chat." };
   }
   // Gemini ko aakhri message user ka hi chahiye
   if (!clean.length || clean[clean.length - 1].role !== "user") {
-    return { error: "Aakhri message user ka hona chahiye." };
+    return { error: "The last message must be from the user." };
   }
   return { messages: clean };
 }
@@ -160,7 +160,7 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
     return res.status(503).json({
       success: false,
       code: "AI_NOT_CONFIGURED",
-      error: "AI key configure nahi hai. Server pe GEMINI_API_KEY set karein.",
+      error: "AI key not configured. Set GEMINI_API_KEY on the server.",
     });
   }
 
@@ -229,7 +229,7 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
 
 // Unknown /api route ka 404 JSON
 app.use("/api", (req, res) => {
-  res.status(404).json({ success: false, error: "API route nahi mila." });
+  res.status(404).json({ success: false, error: "API route not found." });
 });
 
 // ---------- Frontend serve karo (agar build maujood hai) ----------
@@ -240,7 +240,7 @@ if (fs.existsSync(path.join(distDir, "index.html"))) {
   // React app ke saare routes index.html pe jaayein
   app.get(/^(?!\/api).*/, (req, res) => res.sendFile(path.join(distDir, "index.html")));
 } else {
-  app.get("/", (req, res) => res.send("AI Chatbot API chal raha hai ✅"));
+  app.get("/", (req, res) => res.send("AI Chatbot API is running ✅"));
 }
 
 // JSON parse error jaise problems ke liye last error handler
@@ -250,7 +250,7 @@ app.use((err, req, res, next) => {
   if (status >= 500) console.error(err);
   res.status(status).json({
     success: false,
-    error: status === 413 ? "Request bahut badi hai." : status < 500 ? "Galat request." : "Server error.",
+    error: status === 413 ? "Request is too large." : status < 500 ? "Bad request." : "Server error.",
   });
 });
 

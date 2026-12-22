@@ -33,7 +33,7 @@ export function createRateLimiter({ windowMs, max }) {
       return res.status(429).json({
         success: false,
         code: "RATE_LIMITED",
-        error: `Bahut saare messages ek saath bhej diye. ${retryAfter} second baad dobara try karein.`,
+        error: `Too many messages at once. Please try again in ${retryAfter} seconds.`,
         retryAfter,
       });
     }

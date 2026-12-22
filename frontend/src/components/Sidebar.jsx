@@ -202,7 +202,7 @@ export default function Sidebar({
         <nav className="flex-1 overflow-y-auto px-3 py-2">
           <p className="px-3 pb-1.5 text-xs font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Chats</p>
           {list.length === 0 ? (
-            <p className="px-3 py-4 text-sm text-zinc-500">{q ? "Koi chat nahi mili." : "Abhi koi chat nahi hai."}</p>
+            <p className="px-3 py-4 text-sm text-zinc-500">{q ? "No chats found." : "No chats yet."}</p>
           ) : (
             <ul className="space-y-0.5">
               {list.map((c) => (

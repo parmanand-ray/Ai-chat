@@ -42,7 +42,7 @@ export async function streamChat({ messages, persona, signal, onDelta }) {
     if (err.name === "AbortError") throw err;
     // fetch hi fail = internet ya server down
     throw new ChatError(
-      "Server se connect nahi ho pa raha. Internet check karein ya thodi der baad try karein (free server jaagne me ~30s le sakta hai).",
+      "Can't connect to the server. Check your internet or try again shortly (the free server can take ~30s to wake up).",
       "NETWORK"
     );
   }
@@ -56,7 +56,7 @@ export async function streamChat({ messages, persona, signal, onDelta }) {
       /* JSON nahi mila to default message chalega */
     }
     throw new ChatError(
-      data.error || `Server error (${res.status}). Please dobara try karein.`,
+      data.error || `Server error (${res.status}). Please try again.`,
       data.code || `HTTP_${res.status}`,
       data.retryAfter
     );
@@ -94,6 +94,6 @@ export async function streamChat({ messages, persona, signal, onDelta }) {
 
   // Stream bina "done" ke band ho gaya — connection beech me tuta
   if (!finished) {
-    throw new ChatError("Jawab beech me ruk gaya (connection toot gaya). Regenerate karke dekhein.", "INCOMPLETE");
+    throw new ChatError("The response was cut off (connection lost). Try regenerating.", "INCOMPLETE");
   }
 }

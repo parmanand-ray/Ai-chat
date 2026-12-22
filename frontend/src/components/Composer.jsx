@@ -59,7 +59,7 @@ const Composer = forwardRef(function Composer({ onSend, onStop, busy, disabled }
               submit();
             }
           }}
-          placeholder="Kuch bhi poochiye…"
+          placeholder="Ask anything…"
           className="max-h-[220px] min-h-[44px] flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500"
         />
         {busy ? (

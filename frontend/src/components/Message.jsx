@@ -56,9 +56,9 @@ function TypingDots() {
 function ErrorCard({ error, onRetry, canRetry }) {
   const hint =
     error.code === "AI_NOT_CONFIGURED"
-      ? "Owner ko backend pe GEMINI_API_KEY environment variable set karna hoga."
+      ? "The site owner needs to set the GEMINI_API_KEY environment variable on the backend."
       : error.code === "NETWORK"
-        ? "Free Render server so jaata hai — 30-40 second baad Retry dabayein."
+        ? "The free server may be asleep — wait 30–40 seconds, then press Retry."
         : null;
   return (
     <div
@@ -190,7 +190,7 @@ function Message({ message, isLastUser, isLastAssistant, busy, onRegenerate, onE
         )}
 
         {message.stopped && !message.error && (
-          <p className="mt-1 text-xs italic text-zinc-500 dark:text-zinc-400">Jawab beech me rok diya gaya.</p>
+          <p className="mt-1 text-xs italic text-zinc-500 dark:text-zinc-400">Response stopped.</p>
         )}
 
         {message.error && <ErrorCard error={message.error} onRetry={onRegenerate} canRetry={isLastAssistant && !busy} />}

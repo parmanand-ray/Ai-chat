@@ -160,7 +160,7 @@ export default function App() {
           updateMsg(convId, assistantId, (m) => ({
             ...m,
             streaming: false,
-            error: { code: err.code || "UNKNOWN", message: err.message || "Kuch gadbad ho gayi." },
+            error: { code: err.code || "UNKNOWN", message: err.message || "Something went wrong." },
           }));
           if (err.code === "AI_NOT_CONFIGURED") setHealth((h) => ({ ...h, state: "nokey" }));
         }
@@ -379,15 +379,15 @@ export default function App() {
               >
                 <AlertIcon className="mt-px size-4 shrink-0" />
                 {health.state === "nokey"
-                  ? "AI key not configured — server pe GEMINI_API_KEY set hone tak jawab nahi aayenge."
-                  : "Server se connect nahi ho pa raha. Free server jaag raha ho sakta hai — thodi der me try karein."}
+                  ? "AI key not configured — replies are unavailable until GEMINI_API_KEY is set on the server."
+                  : "Can't reach the server. It may be waking up — please try again in a moment."}
               </div>
             )}
             <Composer ref={composerRef} onSend={handleSend} onStop={stop} busy={busy} />
             {/* Chhoti height (phone landscape) pe ye note chhupa do, taaki chat ko jagah mile */}
             <p className="mt-2 text-center text-[11px] text-zinc-400 [@media(max-height:480px)]:hidden dark:text-zinc-500">
-              AI galti kar sakta hai — zaroori baatein khud verify karein.
-              <span className="hidden sm:inline"> Enter = send, Shift + Enter = new line. Chats sirf aapke browser me save hoti hain.</span>
+              AI can make mistakes — double-check important information.
+              <span className="hidden sm:inline"> Enter = send, Shift + Enter = new line. Chats are saved only in your browser.</span>
             </p>
           </div>
         </div>
